@@ -202,4 +202,4 @@ research_notes/                 the underlying topic notes for those reviews
 
 ## Licence
 
-No licence has been chosen yet; all rights reserved by the author until one is added.
+MIT, see `LICENSE`.
