@@ -1,5 +1,21 @@
 # Latent word-class priors for language-model embeddings
 
+**Does it help a language model to share an embedding vector across each word's distributional class? A complete record of a stopped project: toy worlds, TinyStories with controls, and FineWeb, including what did not work.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Status: stopped](https://img.shields.io/badge/status-stopped%20(Dec%202026)-lightgrey.svg)](#4-lessons)
+[![Data: CSV](https://img.shields.io/badge/data-444%20runs%20(CSV)-blue.svg)](data/)
+[![Negative result](https://img.shields.io/badge/includes-negative%20results-orange.svg)](#24-fineweb-gpt-2-tokens-d384-6-layers-100m-tokens-seed-0)
+
+<p align="center">
+  <img src="docs/summary.png" width="900" alt="Paired loss deltas vs plain for the TinyStories control arms, and FineWeb loss deltas by bigram count">
+  <br>
+  <em>(a) TinyStories BPE bridge, 16M training words: test loss of each arm minus the plain model, paired by seed
+  (mean ± s.e., small dots single seeds). Random classes give nothing at d = 128; the exact word table is the
+  largest effect. (b) FineWeb: the class-bigram table hurts most on unseen and rare bigrams, the positions it was
+  meant to help. Made by <code>experiments/make_summary_figure.py</code> from the CSVs in <code>data/</code>.</em>
+</p>
+
 **Status: stopped (December 2026).** This is a complete record of a small research project, including the parts that did not work out.
 
 The question: does it help a language model to give each token, from the start, a vector shared with its *class*? Classes here means distributional word classes (Brown-style, spectral clustering of context statistics), like "villages" of similar words. Is that worth more than its parameter count, and where?
@@ -59,6 +75,14 @@ Setup: 512 names and facts `X rel Y`. Names live in hidden "villages", and a fac
 
 Side result: normalised-adjacency clustering over-splits large sparse communities, because of the Kesten–McKay bulk edge. The Bethe Hessian fixes the large communities but merges the small, sub-detectable ones. See `experiments/README.md` §Zipf.
 
+<p align="center">
+  <img src="experiments/results/scale.png" width="900" alt="Held-out village mass vs width, excess-loss fits, training curves, compute frontier, village size and calibration">
+  <br>
+  <em>Toy-world scaling study: held-out probability mass on an entity's true village for plain models, weight decay,
+  spectral codes and oracle codes, against width (a), with power-law vs plateau fits (b), over training (c), on a
+  compute frontier (d), by village size (e) and on noise facts (f).</em>
+</p>
+
 ### 2.2 TinyStories, word level (V=4096, K=64 classes, 2-layer transformer, Modal L4s)
 
 - Token-averaged gain is 0.01–0.04 nats. Per word the gain is large in the tail: ~1 nat on unseen words, 0.1–0.2 nats on words seen 1–9 times.
@@ -66,6 +90,21 @@ Side result: normalised-adjacency clustering over-splits large sparse communitie
 - **Data multiplier** k, defined by L_plain(kS) = L_prior(S): k ≈ 1.5–3 where the model is data-limited (d ≥ 64), roughly uniform in frequency.
 - Where the model is capacity-limited, the prior is worth only ~10–15 % more width.
 - Classes computed from the training subset only are as good as classes from the full corpus.
+
+<p align="center">
+  <img src="experiments/tinystories/results/ts_results.png" width="900" alt="TinyStories word-level results: test loss, gain by word frequency, collapse in training count, width, class mass">
+  <br>
+  <em>TinyStories, word level: overall test loss (a), the class-prior gain by training count of the input word (b),
+  the collapse of the gap across corpus sizes with n^-1/2 and n^-1 guides (c), whether width closes the gap (d, e),
+  and the mass put on the next word's class (f).</em>
+</p>
+
+<p align="center">
+  <img src="experiments/tinystories/results/conv/k.png" width="900" alt="Per-word learning curves and the data multiplier k of oracle and spectral classes">
+  <br>
+  <em>Converged runs: per-word learning curves (a) and the data multiplier k, defined by L_plain(k n) = L_prior(n),
+  for oracle classes (b) and classes computed on the training subset (c).</em>
+</p>
 
 ### 2.3 TinyStories, BPE bridge (512-piece BPE, 1.39 pieces/word, local AMD GPU)
 
@@ -163,6 +202,7 @@ Our honest assessment: the positive results are clean but small, and they come f
 
 ```
 README.md                       this overview
+docs/summary.png                summary figure (experiments/make_summary_figure.py)
 data/
   tinystories_bpe_runs.csv      438 BPE-bridge runs (arm, d, layers, S, seed, params, test/val loss, regularisers)
   fineweb_runs.csv              6 FineWeb runs with per-bucket deltas
@@ -200,6 +240,13 @@ research_notes/                 the underlying topic notes for those reviews
   - Arms: `plain tc bh bc bhc bhr bcr`. Modifiers: `-bwdX -ewdX -rowsN`.
 - Hardware: the BPE and FineWeb runs used a single consumer AMD GPU (ROCm, bf16, `torch.compile`). A FineWeb 100M-token run takes ~30 min.
 
+## Related projects
+
+- [Causal-Convolution-Transformer-CCT](https://github.com/fekoester/Causal-Convolution-Transformer-CCT): GPT-style language model with a causal-convolution branch in every block.
+- [LAERC](https://github.com/fekoester/LAERC): a language model built from frozen random reservoirs with a learned, content-dependent readout.
+- [Shakespeare_Res](https://github.com/fekoester/Shakespeare_Res): reservoirs vs attention-enhanced reservoirs vs Transformers as character-level language models.
+- [ctm-cifar-bench](https://github.com/fekoester/ctm-cifar-bench): continuous-thought-machine-style multi-tick refinement on CIFAR-10/100.
+
 ## Licence
 
-MIT, see `LICENSE`.
+MIT, see [LICENSE](LICENSE).
