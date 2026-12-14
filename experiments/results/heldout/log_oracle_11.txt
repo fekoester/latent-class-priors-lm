@@ -1,0 +1,4 @@
+{"variant": "oracle", "d": 8, "seed": 11, "k": 32, "nmi": 1.0, "train_acc": 1.0, "mass_end": 0.358, "mass_best": 0.467, "chance": 0.097, "secs": 22.0}
+{"variant": "oracle", "d": 16, "seed": 11, "k": 32, "nmi": 1.0, "train_acc": 1.0, "mass_end": 0.499, "mass_best": 0.543, "chance": 0.097, "secs": 30.8}
+{"variant": "oracle", "d": 32, "seed": 11, "k": 32, "nmi": 1.0, "train_acc": 1.0, "mass_end": 0.531, "mass_best": 0.591, "chance": 0.097, "secs": 104.9}
+{"variant": "oracle", "d": 64, "seed": 11, "k": 32, "nmi": 1.0, "train_acc": 1.0, "mass_end": 0.696, "mass_best": 0.706, "chance": 0.097, "secs": 269.7}

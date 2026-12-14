@@ -1,0 +1,36 @@
+train shard: 100000000 tokens, 73808272 words, 1366681 word types, 1.355 tokens/word
+val: 3999744 scored tokens, mean nll 3.3572; word tokens carry 91.1% of the loss, non-word tokens 8.9% (14.5% of tokens)
+val words: 2941113, multi-token 10.0% of words, carrying 20.5% of total loss; single-token words 70.6%
+  class vocabulary = top  4096 words: covers 77.8% of word occurrences, 55.6% of total loss; multi-token words covered: 2.0% of loss
+  class vocabulary = top 16384 words: covers 89.3% of word occurrences, 70.0% of total loss; multi-token words covered: 3.0% of loss
+  class vocabulary = top 65536 words: covers 95.1% of word occurrences, 79.0% of total loss; multi-token words covered: 8.5% of loss
+
+loss share by training count of the word at budget D (count = shard count x D/100M) [single | multi], % of total loss
+ D = 0.33B tokens
+          0:   0.01 |   5.45
+          1:   0.00 |   0.00
+        2-3:   0.00 |   0.98
+        4-9:   0.01 |   1.07
+      10-31:   0.02 |   1.70
+      32-99:   0.07 |   2.70
+    100-999:   3.91 |   5.70
+      1000+:  66.57 |   2.92
+ D = 1.57B tokens
+          0:   0.01 |   5.45
+          1:   0.00 |   0.00
+        2-3:   0.00 |   0.00
+        4-9:   0.00 |   0.00
+      10-31:   0.01 |   1.58
+      32-99:   0.01 |   1.48
+    100-999:   0.22 |   5.60
+      1000+:  70.33 |   6.42
+
+predicted delta loss (nats/token) at mean loss 3.357, by toy model and transfer rule:
+  D=0.33B  in_d64   : all words 0.0815 (2.43% of loss)   multi-token words only 0.0152 (0.45%)
+  D=0.33B  in_d128  : all words 0.0610 (1.82% of loss)   multi-token words only 0.0061 (0.18%)
+  D=0.33B  in_d512  : all words 0.0423 (1.26% of loss)   multi-token words only 0.0040 (0.12%)
+  D=0.33B  both_d512: all words 0.0350 (1.04% of loss)   multi-token words only -0.0048 (-0.14%)
+  D=1.57B  in_d64   : all words 0.0805 (2.40% of loss)   multi-token words only 0.0145 (0.43%)
+  D=1.57B  in_d128  : all words 0.0610 (1.82% of loss)   multi-token words only 0.0060 (0.18%)
+  D=1.57B  in_d512  : all words 0.0390 (1.16% of loss)   multi-token words only 0.0076 (0.23%)
+  D=1.57B  both_d512: all words 0.0415 (1.24% of loss)   multi-token words only 0.0082 (0.24%)

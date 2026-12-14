@@ -1,0 +1,12 @@
+{"variant": "spectral", "d": 4, "seed": 0, "params": 2620, "n_facts": 1137, "acc": 0.17678100263852242, "nmi_spec": 0.706, "steps": 8000, "secs": 30.2}
+{"variant": "spectral", "d": 4, "seed": 1, "params": 2620, "n_facts": 1210, "acc": 0.12479338842975207, "nmi_spec": 0.732, "steps": 8000, "secs": 32.1}
+{"variant": "spectral", "d": 6, "seed": 0, "params": 4218, "n_facts": 1137, "acc": 0.8117854001759015, "nmi_spec": 0.706, "steps": 8000, "secs": 38.7}
+{"variant": "spectral", "d": 6, "seed": 1, "params": 4218, "n_facts": 1210, "acc": 0.724793388429752, "nmi_spec": 0.732, "steps": 8000, "secs": 40.8}
+{"variant": "spectral", "d": 8, "seed": 0, "params": 6008, "n_facts": 1137, "acc": 1.0, "nmi_spec": 0.706, "steps": 2300, "secs": 13.1}
+{"variant": "spectral", "d": 8, "seed": 1, "params": 6008, "n_facts": 1210, "acc": 1.0, "nmi_spec": 0.732, "steps": 4200, "secs": 23.6}
+{"variant": "spectral", "d": 12, "seed": 0, "params": 10164, "n_facts": 1137, "acc": 1.0, "nmi_spec": 0.706, "steps": 700, "secs": 7.2}
+{"variant": "spectral", "d": 12, "seed": 1, "params": 10164, "n_facts": 1210, "acc": 1.0, "nmi_spec": 0.732, "steps": 600, "secs": 6.2}
+{"variant": "spectral", "d": 16, "seed": 0, "params": 15088, "n_facts": 1137, "acc": 1.0, "nmi_spec": 0.706, "steps": 300, "secs": 5.2}
+{"variant": "spectral", "d": 16, "seed": 1, "params": 15088, "n_facts": 1210, "acc": 1.0, "nmi_spec": 0.732, "steps": 400, "secs": 6.1}
+{"variant": "spectral", "d": 24, "seed": 0, "params": 27240, "n_facts": 1137, "acc": 1.0, "nmi_spec": 0.706, "steps": 200, "secs": 4.9}
+{"variant": "spectral", "d": 24, "seed": 1, "params": 27240, "n_facts": 1210, "acc": 1.0, "nmi_spec": 0.732, "steps": 200, "secs": 4.9}
